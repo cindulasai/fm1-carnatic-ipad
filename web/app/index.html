@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carnatic">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<title>FM1 Carnatic</title>
+</head>
+<body>
+<canvas id="panel" aria-label="FM-1 Carnatic front panel"></canvas>
+<div id="start" class="cover">
+  <h1>FM1 Carnatic</h1>
+  <button id="go" class="big">&#9654; Tap to start</button>
+  <div id="install" hidden>
+    <h2>Keep it on your iPad</h2>
+    <ol>
+      <li>Tap the <b>Share</b> button in Safari (a square with an arrow).</li>
+      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      <li>Open <b>Carnatic</b> from your home screen. It then works without internet.</li>
+    </ol>
+  </div>
+  <p id="problem" role="alert" hidden></p>
+  <button id="fresh" hidden>Start fresh (forgets saved settings)</button>
+</div>
+<div id="turn" class="cover"><h1>Turn your iPad sideways</h1></div>
+<dialog id="sheet" aria-labelledby="title">
+  <header><h2 id="title"></h2><button id="close">Close</button>
+  <input id="search" type="search" placeholder="Search" autocomplete="off" autocorrect="off" hidden></header>
+  <div id="body"></div>
+</dialog>
+<p id="notice" role="status" hidden></p>
+<input id="file" type="file" hidden>
+<script src="glyphs.js"></script>
+<script src="layout.js"></script>
+<script src="touch.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
